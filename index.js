@@ -189,9 +189,10 @@ const parse_scheme_username_domain_port = (uri) => {
 
     var scheme = uri.substring(0, colon_pos)
 
-    var username = uri.substring(colon_pos+1, at_pos)
+    var username = at_pos < 0 ? "" : uri.substring(colon_pos+1, at_pos)
 
-    var domain_port = uri.substring(at_pos + 1).split(":")
+    var host_start = at_pos < 0 ? colon_pos + 1 : at_pos + 1
+    var domain_port = uri.substring(host_start).split(":")
 
     var domain = domain_port[0]
     var port = domain_port[1]
