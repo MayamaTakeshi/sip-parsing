@@ -236,3 +236,28 @@ a=sendrecv`
     expect(p.$dir).toBe('user-busy')
 })
 
+
+test('SIP and SIPS URIs without a username', () => {
+    var s = `REGISTER sips:registrar.example.org:5061;transport=tcp SIP/2.0
+From: <sip:test1.com>;tag=3U181g8S16U
+To: <sips:example.org:5061>
+P-Preferred-Identity: <sip:example.net;user=phone>
+Content-Length: 0
+
+`
+    var p = sp.parse(s.replace(/\n/g, "\r\n"))
+
+    expect(p.$fU).toBe('')
+    expect(p.$fUl).toBe(0)
+    expect(p.$fd).toBe('test1.com')
+    expect(p.$fu).toBe('sip:test1.com')
+    expect(p.$ft).toBe('3U181g8S16U')
+    expect(p.$tU).toBe('')
+    expect(p.$td).toBe('example.org')
+    expect(p.$pU).toBe('')
+    expect(p.$pd).toBe('example.net')
+    expect(p.$rU).toBe('')
+    expect(p.$rd).toBe('registrar.example.org')
+    expect(p.$rp).toBe('5061')
+    expect(p.$rz).toBe('sips')
+})
